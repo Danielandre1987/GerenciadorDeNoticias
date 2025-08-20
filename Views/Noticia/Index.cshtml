@@ -1,0 +1,97 @@
+﻿@model IEnumerable<GerenciadorDeNoticias.Models.ViewModels.NoticiaListViewModel>
+
+@{
+    ViewData["Title"] = "Notícias";
+}
+
+<h1>Notícias</h1>
+
+<button id="btnCreate" class="btn btn-primary mb-3">Nova Notícia</button>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Tags</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Titulo)</td>
+                <td>
+                    @if (item.Tags != null)
+                    {
+                        foreach (var tag in item.Tags)
+                        {
+                            <span class="badge bg-secondary">@tag</span>
+                        }
+                    }
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-warning edit-btn" data-id="@item.Id">Editar</button>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div id="noticiaModal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Gerenciar Notícia</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            // Abrir modal para criar nova notícia
+            $('#btnCreate').click(function () {
+                $.get('@Url.Action("Create", "Noticia")', function (data) {
+                    $('#noticiaModal .modal-body').html(data);
+                    $('#noticiaModal').modal('show');
+                });
+            });
+
+            // Abrir modal para editar notícia
+            $('.edit-btn').click(function () {
+                var id = $(this).data('id');
+                $.get('@Url.Action("Edit", "Noticia")/' + id, function (data) {
+                    $('#noticiaModal .modal-body').html(data);
+                    $('#noticiaModal').modal('show');
+                });
+            });
+
+            // Submeter formulário via AJAX
+            $(document).on('submit', '#noticiaForm', function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            $('#noticiaModal').modal('hide');
+                            location.reload();
+                        } else {
+                             $('#form-errors').html(response.msg).show();
+                        }
+                    },
+                    error: function () {
+                        $('#form-errors').html('Ocorreu um erro ao processar a solicitação.').show();
+                    }
+                });
+            });
+        });
+    </script>
+}

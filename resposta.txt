@@ -1,0 +1,17 @@
+1) No MVC, podemos enviar uma coleção de dados da Controller para a View utilizando:
+   - ViewBag: ViewBag.Dados = coleção;
+   - ViewData: ViewData["Dados"] = coleção;
+   - Model: return View(coleção);
+   - TempData para dados entre requisições: TempData["Dados"] = coleção;
+
+2) Para validar dados obrigatórios podemos:
+   - Usar Data Annotations nas propriedades do modelo
+   - Implementar IValidatableObject para validações customizadas
+   - Usar ModelState.IsValid no Controller
+   - Validação no client-side com jQuery Validation
+
+3) Para armazenar configurações que variam por ambiente:
+   - Usar appsettings.json com diferentes arquivos por ambiente (appsettings.Development.json, etc.)
+   - Configuration Manager com environment variables
+   - User Secrets para desenvolvimento
+   - Azure Key Vault ou AWS Secrets Manager para produção

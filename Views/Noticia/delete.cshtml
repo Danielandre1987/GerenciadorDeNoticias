@@ -1,0 +1,55 @@
+﻿@model GerenciadorDeNoticias.Models.ViewModels.NoticiaViewModel
+
+@{
+    ViewData["Title"] = "Excluir Notícia";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h3>Tem certeza que deseja excluir esta notícia?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Titulo)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Titulo)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Texto)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Texto)
+        </dd>
+
+        <dt class="col-sm-2">
+            Tags
+        </dt>
+        <dd class="col-sm-10">
+
+            @if (Model.AvailableTags != null && Model.SelectedTags != null && Model.SelectedTags.Any())
+            {
+                foreach (var tag in Model.AvailableTags.Where(t => Model.SelectedTags.Contains(t.Id)))
+                {
+                    <span class="badge bg-secondary">@tag.Descricao</span>
+                }
+            }
+            else
+            {
+                <span class="text-muted">Nenhuma tag</span>
+            }
+
+        </dd>
+        
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex gap-2">
+            <input type="submit" value="Excluir" class="btn btn-danger" />
+            <a asp-action="Index" class="btn btn-secondary">Voltar para a Lista</a>
+        </div>
+    </form>
+</div>

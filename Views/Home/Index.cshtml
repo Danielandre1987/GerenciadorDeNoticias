@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Página Inicial";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Sistema de Notícias</h1>
+    <p>Bem-vindo ao sistema de gerenciamento de notícias.</p>
+
+    <div class="mt-4">
+        <a asp-controller="Noticia" asp-action="Index" class="btn btn-primary me-2">Gerenciar Notícias</a>
+        <a asp-controller="Tag" asp-action="Index" class="btn btn-secondary">Gerenciar Tags</a>
+    </div>
+</div>
